@@ -34,11 +34,23 @@ try {
     { route: '/docs', file: path.join(distDir, 'docs', 'index.html'), title: 'API documentation — India LGD Index', description: 'Developer reference for five keyless India LGD endpoints, filters, errors, rate limits and data attribution.' },
     { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), title: 'Technical Guides & SEO Reference — India LGD Index', description: 'Authoritative developer guides for India Local Government Directory, Census mappings, and KYC address verification.' },
   ];
+  const guideSeo = {
+    'why-india-needs-free-lgd-api': {
+      title: 'Why India Needs an Open LGD API — India LGD Index',
+      description: 'Structure of India’s Local Government Directory (LGD) and how to query states, districts, sub-districts, and blocks keylessly via REST.'
+    },
+    'census-2011-vs-lgd-codes-mapping': {
+      title: 'Census 2011 vs LGD Codes Mapping — India LGD Index'
+    },
+    'address-normalization-cascading-dropdowns-react': {
+      title: 'Cascading LGD Dropdowns in React — India LGD Index'
+    }
+  };
   const guidePages = LGD_GUIDES.map((g) => ({
     route: `/guides/${g.id}`,
     file: path.join(distDir, 'guides', g.id, 'index.html'),
-    title: `${g.title} — India LGD Index`,
-    description: g.summary,
+    title: guideSeo[g.id]?.title || `${g.title} — India LGD Index`,
+    description: guideSeo[g.id]?.description || g.summary,
   }));
   const pages = [...mainPages, ...guidePages];
   for (const page of pages) {
@@ -48,9 +60,13 @@ try {
     let html = template
       .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
       .replace(/<title>[^<]*<\/title>/, `<title>${escapeXml(page.title)}</title>`)
-      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeXml(page.description)}" />`)
+      .replace(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${escapeXml(page.description)}" />`)
       .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, preview ? '' : `<link rel="canonical" href="${escapeXml(canonical)}" />`)
-      .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${escapeXml(canonical)}" />`);
+      .replace(/<meta property="og:url" content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${escapeXml(canonical)}" />`)
+      .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${escapeXml(page.title)}" />`)
+      .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${escapeXml(page.description)}" />`)
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeXml(page.title)}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeXml(page.description)}" />`);
     if (preview) {
       html = html.replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n</head>');
     }
