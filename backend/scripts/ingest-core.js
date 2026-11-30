@@ -19,6 +19,69 @@ function parseAssetDate(name) {
   return { label: `${match[1]}${MONTHS[month]}${match[3]}`, timestamp };
 }
 
+function isoDateToSourceDate(isoDate) {
+  if (typeof isoDate !== 'string') return null;
+  const match = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  if (month < 0 || month > 11) return null;
+  const timestamp = Date.UTC(year, month, day);
+  const date = new Date(timestamp);
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month || date.getUTCDate() !== day) return null;
+  const label = `${String(day).padStart(2, '0')}${MONTHS[month]}${year}`;
+  return { label, timestamp };
+}
+
+function selectParquetManifestSet(metadata, { now = new Date(), maxAgeDays = 14 } = {}) {
+  const datasets = metadata && metadata.datasets;
+  if (!datasets || typeof datasets !== 'object') {
+    throw new Error('Invalid LGD parquet manifest: missing datasets');
+  }
+  const files = {};
+  let oldestTimestamp = Infinity;
+  let newestTimestamp = -Infinity;
+  let oldestLabel = null;
+  let newestLabel = null;
+
+  for (const level of LEVELS) {
+    const daily = datasets[level] && datasets[level].daily;
+    const file = daily && daily.file;
+    const parsed = isoDateToSourceDate(daily && daily.observed_on);
+    if (!file || !file.url || !/^[a-f0-9]{64}$/i.test(file.sha256 || '') || !parsed) {
+      throw new Error(`Incomplete LGD parquet manifest entry for ${level}`);
+    }
+    const urlPath = file.url.split('?')[0];
+    const name = urlPath.slice(urlPath.lastIndexOf('/') + 1);
+    files[level] = {
+      url: file.url,
+      name,
+      source_date: parsed.label,
+      digest: `sha256:${file.sha256.toLowerCase()}`,
+    };
+    if (parsed.timestamp < oldestTimestamp) {
+      oldestTimestamp = parsed.timestamp;
+      oldestLabel = parsed.label;
+    }
+    if (parsed.timestamp > newestTimestamp) {
+      newestTimestamp = parsed.timestamp;
+      newestLabel = parsed.label;
+    }
+  }
+
+  const maxAgeMs = maxAgeDays * 86_400_000;
+  const oldestAgeDays = (now.getTime() - oldestTimestamp) / 86_400_000;
+  const newestAgeDays = (now.getTime() - newestTimestamp) / 86_400_000;
+  if (oldestAgeDays > maxAgeDays || now.getTime() - oldestTimestamp > maxAgeMs) {
+    throw new Error(`LGD parquet source set is stale: ${oldestLabel} (${oldestAgeDays.toFixed(1)} days old)`);
+  }
+  if (newestAgeDays < -1) {
+    throw new Error(`LGD parquet source date is in the future: ${newestLabel}`);
+  }
+  return { sourceDate: oldestLabel, files };
+}
+
 function selectLatestCompleteSet(assets, { now = new Date(), maxAgeDays = 14 } = {}) {
   const byDate = new Map();
   for (const asset of assets) {
@@ -110,4 +173,13 @@ function publishValidatedSnapshot(dataDir, tables, metadata, options = {}) {
   return writeSnapshot(dataDir, tables, metadata, options);
 }
 
-module.exports = { LEVELS, parseAssetDate, selectLatestCompleteSet, validateRowCounts, writeSnapshot, publishValidatedSnapshot };
+module.exports = {
+  LEVELS,
+  parseAssetDate,
+  isoDateToSourceDate,
+  selectLatestCompleteSet,
+  selectParquetManifestSet,
+  validateRowCounts,
+  writeSnapshot,
+  publishValidatedSnapshot,
+};

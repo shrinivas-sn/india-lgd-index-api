@@ -1,5 +1,6 @@
 # Weekly LGD ingestion (Decision 4: weekly cron, commit only on real diffs).
-# The mirror currently publishes dated assets frequently; alert on stale sets.
+# Prefers lgd-parquet-latest (metadata.json + Parquet) and falls back to
+# merged lgd-latest + lgd-latest-extra1 .csv.7z releases; alerts on stale sets.
 # Runs the ingest script, then commits backend/data/ only if it actually changed,
 # with a changelog-style message showing per-level row-count deltas.
 name: weekly-ingest

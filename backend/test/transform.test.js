@@ -134,3 +134,34 @@ test('validateIntegrity rejects a child whose district belongs to another state'
   assert.ok(errors.some((error) => error.includes('district/state mismatch') && error.includes('subdistricts')));
   assert.ok(errors.some((error) => error.includes('district/state mismatch') && error.includes('blocks')));
 });
+
+test('normalizeRows maps lgd-parquet-latest snake_case headers identically to CSV headers', () => {
+  const parquetFixture = {
+    states: [
+      {
+        state_code: '28',
+        state_version: 1,
+        state_name: 'Andhra Pradesh',
+        state_name_local: 'ANDHRA PRADESH',
+        state_or_ut: 'S',
+        state_census_2001_code: '28',
+        state_census_2011_code: '28',
+      },
+    ],
+    districts: [{ district_code: '551', district_name: 'Alluri Sitharama Raju', state_code: '28' }],
+    subdistricts: [{ subdistrict_code: '7668', subdistrict_name: 'Gangavaram', district_code: '551', state_code: '28' }],
+    blocks: [{ block_code: '77001', block_name: 'Gangavaram Block', block_name_local: '', district_code: '551', state_code: '28' }],
+  };
+  for (const [level, rows] of Object.entries(parquetFixture)) {
+    assert.deepEqual(validateHeaders(rows, level), []);
+  }
+  const normalized = {
+    states: normalizeRows(parquetFixture.states, 'states'),
+    districts: normalizeRows(parquetFixture.districts, 'districts'),
+    subdistricts: normalizeRows(parquetFixture.subdistricts, 'subdistricts'),
+    blocks: normalizeRows(parquetFixture.blocks, 'blocks'),
+  };
+  assert.deepEqual(validateIntegrity(normalized).errors, []);
+  assert.equal(normalized.states[0].type, 'S');
+  assert.equal(normalized.blocks[0].name_local, undefined);
+});

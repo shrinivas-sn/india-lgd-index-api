@@ -4,7 +4,14 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { selectLatestCompleteSet, validateRowCounts, writeSnapshot, publishValidatedSnapshot } = require('../scripts/ingest-core');
+const {
+  isoDateToSourceDate,
+  selectLatestCompleteSet,
+  selectParquetManifestSet,
+  validateRowCounts,
+  writeSnapshot,
+  publishValidatedSnapshot,
+} = require('../scripts/ingest-core');
 
 const levels = ['states', 'districts', 'subdistricts', 'blocks'];
 const assetsFor = (date, included = levels) => included.map((level) => ({
@@ -84,4 +91,45 @@ test('publishValidatedSnapshot rejects older source dates before changing any fi
   const before = Object.fromEntries([...levels, 'meta'].map((level) => [level, fs.readFileSync(path.join(dir, `${level}.json`))]));
   assert.throws(() => publishValidatedSnapshot(dir, tables, { ...current, source_date: '19Sep2026' }), /older/i);
   for (const level of [...levels, 'meta']) assert.deepEqual(fs.readFileSync(path.join(dir, `${level}.json`)), before[level]);
+});
+
+test('isoDateToSourceDate converts ISO dates to DDMonYYYY labels and rejects invalid dates', () => {
+  assert.equal(isoDateToSourceDate('2026-11-30').label, '30Nov2026');
+  assert.equal(isoDateToSourceDate('2026-02-30'), null);
+  assert.equal(isoDateToSourceDate('30Nov2026'), null);
+});
+
+test('selectParquetManifestSet selects all 4 levels and rejects incomplete or stale manifests', () => {
+  const hash = 'a'.repeat(64);
+  const manifestFor = (observedOn, included = levels) => ({
+    datasets: Object.fromEntries(
+      included.map((level) => [
+        level,
+        {
+          daily: {
+            observed_on: observedOn,
+            file: {
+              url: `https://example.test/${level}.${observedOn}.parquet`,
+              sha256: hash,
+            },
+          },
+        },
+      ])
+    ),
+  });
+  const selected = selectParquetManifestSet(manifestFor('2026-11-30'), {
+    now: new Date('2026-11-30T18:00:00Z'),
+  });
+  assert.equal(selected.sourceDate, '30Nov2026');
+  assert.equal(selected.files.blocks.name, 'blocks.2026-11-30.parquet');
+  assert.equal(selected.files.blocks.digest, `sha256:${hash}`);
+
+  assert.throws(
+    () => selectParquetManifestSet(manifestFor('2026-11-30', ['states', 'districts']), { now: new Date('2026-11-30T18:00:00Z') }),
+    /Incomplete LGD parquet manifest entry/
+  );
+  assert.throws(
+    () => selectParquetManifestSet(manifestFor('2026-11-01'), { now: new Date('2026-11-30T18:00:00Z'), maxAgeDays: 14 }),
+    /stale/i
+  );
 });

@@ -45,16 +45,18 @@ test('GET /v1/states returns all states with envelope + meta', async () => {
   assert.equal(res.status, 200);
   const json = JSON.parse(res.body);
   assert.equal(json.success, true);
-  assert.equal(json.meta.count, 36);
+  assert.equal(json.meta.count, db.getStates().length);
+  assert.ok(json.meta.count >= 36);
   assert.ok(json.data[0].code && json.data[0].name);
   assert.ok(json.meta.attribution.lgd_url);
 });
 
-test('GET /v1/districts returns 784 with no filter (allowed, unlike subdistricts/blocks)', async () => {
+test('GET /v1/districts returns all districts with no filter (allowed, unlike subdistricts/blocks)', async () => {
   const res = await request('/v1/districts');
   assert.equal(res.status, 200);
   const json = JSON.parse(res.body);
-  assert.equal(json.meta.count, 784);
+  assert.equal(json.meta.count, db.getDistricts().length);
+  assert.ok(json.meta.count >= 780);
 });
 
 test('GET /v1/districts?state=<valid> filters; unknown code -> 404 listing valid values', async () => {
@@ -62,7 +64,7 @@ test('GET /v1/districts?state=<valid> filters; unknown code -> 404 listing valid
   assert.equal(good.status, 200);
   const gj = JSON.parse(good.body);
   assert.equal(gj.meta.state, '28');
-  assert.ok(gj.meta.count > 0 && gj.meta.count < 784);
+  assert.ok(gj.meta.count > 0 && gj.meta.count < db.getDistricts().length);
   for (const d of gj.data) assert.equal(d.state_code, '28');
 
   const bad = await request('/v1/districts?state=999999');
