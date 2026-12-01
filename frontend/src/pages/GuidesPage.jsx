@@ -81,7 +81,7 @@ export default function GuidesPage() {
                 {selectedGuide.category}
               </span>
               <span>• {selectedGuide.readTime}</span>
-              <span>• Published {selectedGuide.date}</span>
+              <span>• Published {selectedGuide.date} · Last updated: 01 Dec 2026</span>
             </div>
 
             <h2 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 12px 0', lineHeight: 1.3 }}>

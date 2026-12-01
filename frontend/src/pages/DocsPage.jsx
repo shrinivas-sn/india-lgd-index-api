@@ -30,6 +30,10 @@ export default function DocsPage() {
         <a href={`${API_BASE_URL}/openapi.json`} target="_blank" rel="noreferrer">
           OpenAPI 3.1 JSON contract
         </a>
+        {' · '}
+        <a href="/llms.txt">llms.txt</a>
+        {' · '}
+        <a href="/llms-full.txt">llms-full.txt</a>
       </p>
 
       <h2>Endpoints</h2>

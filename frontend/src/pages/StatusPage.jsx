@@ -34,6 +34,7 @@ export default function StatusPage() {
       value: freshness ? new Date(freshness.ingested_at).toLocaleString() : '…'
     },
     { label: 'Scheduled refresh', value: 'Mondays 03:00 UTC (GitHub Actions)' },
+    { label: 'Portal updated', value: 'Last updated: 01 Dec 2026' },
     { label: 'License', value: 'Government Open Data License – India (GODL)' },
     {
       label: 'Data source',
