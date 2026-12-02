@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import DocsPage from './pages/DocsPage';
 import GuidesPage from './pages/GuidesPage';
+import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 const PlaygroundPage = React.lazy(() => import('./pages/PlaygroundPage'));
@@ -23,6 +24,7 @@ export function AppContent() {
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:id" element={<GuidesPage />} />
           <Route path="/status" element={<StatusPage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </Suspense>
