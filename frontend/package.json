@@ -9,6 +9,7 @@
     "build": "vite build && node scripts/prerender.mjs && node scripts/check-build.mjs",
     "preview": "vite preview",
     "test": "node --test scripts/*.test.mjs",
+    "test:build": "node --test scripts/after-build/*.test.mjs",
     "verify:seo": "node scripts/verify-seo.mjs --dist dist"
   },
   "dependencies": {

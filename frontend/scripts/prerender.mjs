@@ -6,16 +6,21 @@ import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { createServer, loadEnv } from 'vite';
 import {
+  buildAboutPageGraph,
   buildBreadcrumbListJsonLd,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildTechArticleJsonLd,
+  buildWebApiGraph,
+  jsonLdScript,
   stripHtml,
 } from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(projectDir, 'dist');
 const manifest = JSON.parse(await fs.readFile(path.join(projectDir, '..', 'api.json'), 'utf8'));
+const identity = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+const about = JSON.parse(await fs.readFile(path.join(projectDir, 'src', 'content', 'about.json'), 'utf8'));
 const buildDate = '2026-12-01';
 const fileEnv = loadEnv('production', projectDir, '');
 const productionHost = process.env.SITE_URL || fileEnv.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) || 'https://india-lgd-index-api.vercel.app';
@@ -42,6 +47,7 @@ try {
     { route: '/', file: path.join(distDir, 'index.html'), title: 'India LGD Index — free keyless administrative API', description: 'Look up Indian states, districts, sub-districts and development blocks by LGD code through a free, keyless JSON API.' },
     { route: '/docs', file: path.join(distDir, 'docs', 'index.html'), title: 'API documentation — India LGD Index', description: 'Developer reference for five keyless India LGD endpoints, filters, errors, rate limits and data attribution.' },
     { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), title: 'Technical Guides & SEO Reference — India LGD Index', description: 'Authoritative developer guides for India Local Government Directory, Census mappings, and KYC address verification.' },
+    { route: '/about', file: path.join(distDir, 'about', 'index.html'), title: `About — ${manifest.name}`, description: about.summary },
   ];
   const guideSeo = {
     'why-india-needs-free-lgd-api': {
@@ -67,11 +73,13 @@ try {
       siteName: manifest.name,
       siteUrl: preview ? '' : siteUrl.origin,
       buildDate,
+      identity,
     }),
   }));
   const breadcrumbLabels = {
     '/docs': 'API Documentation',
     '/guides': 'Guides',
+    '/about': 'About',
   };
   const pages = [...mainPages, ...guidePages];
   let docsBody = '';
@@ -104,11 +112,17 @@ try {
     if (!includeWebApi) {
       html = html.replace(/[ \t]*<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->\n?/, '');
     } else {
-      html = html.replace(/\s*<!--WEBAPI-LD-(?:START|END)-->/g, '');
+      html = html.replace(
+        /[ \t]*<!--WEBAPI-LD-START-->[\s\S]*?<!--WEBAPI-LD-END-->/,
+        `    ${jsonLdScript(buildWebApiGraph({ identity, manifest }))}`,
+      );
+    }
+    if (page.route === '/about') {
+      extraLd.push(buildAboutPageGraph({ identity, about }));
     }
     if (extraLd.length) {
       const ldScripts = extraLd
-        .map((obj) => `    <script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+        .map((obj) => `    ${jsonLdScript(obj)}`)
         .join('\n');
       html = html.replace('</head>', `${ldScripts}\n</head>`);
     }
@@ -136,11 +150,11 @@ try {
   await fs.writeFile(path.join(distDir, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl.href}sitemap.xml\n`);
   await fs.writeFile(
     path.join(distDir, 'llms.txt'),
-    buildLlmsTxt({ manifest, guides: LGD_GUIDES, portalUrl: siteUrl.origin })
+    buildLlmsTxt({ manifest, guides: LGD_GUIDES, portalUrl: siteUrl.origin, identity })
   );
   await fs.writeFile(
     path.join(distDir, 'llms-full.txt'),
-    buildLlmsFullTxt({ manifest, guides: LGD_GUIDES, portalUrl: siteUrl.origin, docsBody, guideBodies })
+    buildLlmsFullTxt({ manifest, guides: LGD_GUIDES, portalUrl: siteUrl.origin, docsBody, guideBodies, identity })
   );
   if (preview) {
     // Vite copies public/sitemap.xml into dist before prerendering.

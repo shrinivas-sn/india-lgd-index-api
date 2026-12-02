@@ -8,6 +8,7 @@ const dist = path.join(root, 'dist');
 const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const docs = fs.readFileSync(path.join(dist, 'docs', 'index.html'), 'utf8');
 const guides = fs.readFileSync(path.join(dist, 'guides', 'index.html'), 'utf8');
+const about = fs.readFileSync(path.join(dist, 'about', 'index.html'), 'utf8');
 const spa = fs.readFileSync(path.join(dist, 'spa.html'), 'utf8');
 const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
@@ -17,7 +18,7 @@ for (const file of fs.readdirSync(path.join(dist, 'assets')).filter((name) => na
   assert.ok(!localApi.test(fs.readFileSync(path.join(dist, 'assets', file), 'utf8')), `${file} contains a local API URL`);
 }
 
-for (const [name, html] of [['home', home], ['docs', docs], ['guides', guides]]) {
+for (const [name, html] of [['home', home], ['docs', docs], ['guides', guides], ['about', about]]) {
   assert.ok(!localApi.test(html), `${name} contains a local API URL`);
   assert.match(html, /<div id="root"><[\s\S]*<h1[ >]/, `${name} needs rendered HTML`);
   assert.match(html, /<meta name="description" content="[^"]+"/);
@@ -33,16 +34,17 @@ const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
 assert.match(notFound, /<div id="root"><[\s\S]*<h1[ >]Page not found/, '404.html needs the rendered not-found page');
 assert.match(notFound, /name="robots" content="noindex"/);
 assert.doesNotMatch(notFound, /rel="canonical"/);
-assert.deepEqual(config.rewrites.map((entry) => entry.source).sort(), ['/docs', '/guides', '/guides/:id', '/playground', '/status']);
-assert.ok(config.rewrites.filter((entry) => entry.source === '/docs' || entry.source === '/guides' || entry.source === '/guides/:id').every((entry) => entry.destination.endsWith('/index.html')));
-assert.ok(config.rewrites.filter((entry) => entry.source !== '/docs' && entry.source !== '/guides' && entry.source !== '/guides/:id').every((entry) => entry.destination === '/spa.html'));
+assert.deepEqual(config.rewrites.map((entry) => entry.source).sort(), ['/about', '/docs', '/guides', '/guides/:id', '/playground', '/status']);
+assert.ok(config.rewrites.filter((entry) => entry.source === '/about' || entry.source === '/docs' || entry.source === '/guides' || entry.source === '/guides/:id').every((entry) => entry.destination.endsWith('/index.html')));
+assert.ok(config.rewrites.filter((entry) => entry.source !== '/about' && entry.source !== '/docs' && entry.source !== '/guides' && entry.source !== '/guides/:id').every((entry) => entry.destination === '/spa.html'));
 if (preview) {
   assert.match(robots, /Disallow: \//);
   assert.equal(fs.existsSync(path.join(dist, 'sitemap.xml')), false);
 } else {
   const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
   assert.match(robots, /Sitemap: https:\/\//);
-  assert.equal((sitemap.match(/<url>/g) || []).length, 6);
+  assert.equal((sitemap.match(/<url>/g) || []).length, 7);
+  assert.match(sitemap, /<loc>https:\/\/[^<]+\/about<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/[^<]+\/docs<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/[^<]+\/guides<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/[^<]+\/guides\/why-india-needs-free-lgd-api<\/loc>/);
