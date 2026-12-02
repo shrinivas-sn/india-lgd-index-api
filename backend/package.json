@@ -1,5 +1,6 @@
 {
   "name": "lgd-admin-hierarchy-api-backend",
+  "author": "Shrinivas Nemagoudar (https://www.shrinivasn.com/)",
   "version": "1.0.0",
   "description": "LGD India Administrative Hierarchy API Backend - states, districts, sub-districts, blocks with official LGD codes",
   "main": "src/index.js",

@@ -1,0 +1,12 @@
+{
+  "summary": "Why the India LGD Index API exists: official LGD codes for states, districts, sub-districts and blocks as JSON, who built it, and how to report issues.",
+  "problem": "Government schemes, address forms and datasets in India identify places by Local Government Directory (LGD) codes. Developers need the hierarchy of states, districts, sub-districts and blocks with those codes, and building it from bulk downloads is tedious.",
+  "whyBuilt": "I built this API so address forms, cascading dropdowns and data joins can use the official LGD codes with one keyless request.",
+  "audiences": [
+    "Developers of government, address and form-heavy apps",
+    "Data teams joining datasets by LGD code",
+    "Civic-tech and research groups"
+  ],
+  "howMade": "The data originates from the Ministry of Panchayati Raj's Local Government Directory, published under the Government Open Data License – India, and every response carries its source attribution.",
+  "updated": "2026-12-02"
+}

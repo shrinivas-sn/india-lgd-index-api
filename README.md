@@ -132,3 +132,9 @@ Code: no repository license file has been added yet. This does not change the da
 ## Status
 
 The public Vercel deployment serves the `23Sep2026` snapshot as checked on 28 September 2026. The published deployment has working hierarchy and search routes; the `/freshness` and `/openapi.json` rewrite fix in this branch still needs deployment and a fresh live smoke check. See [deployment and verification](DOCS/DEPLOYMENT.md).
+
+<!-- identity:start -->
+## Built by
+
+Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://india-lgd-index-api.vercel.app/about).
+<!-- identity:end -->
