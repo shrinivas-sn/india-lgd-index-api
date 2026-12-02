@@ -76,7 +76,7 @@ export default function AboutPage() {
           </dl>
         </section>
 
-        <section>
+        <section id="contact">
           <h2>Contact</h2>
           <p>Pick what fits your message to pre-fill an email with the fields I need to act on it.</p>
 
