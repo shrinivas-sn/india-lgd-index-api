@@ -24,7 +24,7 @@ export default function GuidesPage() {
         </p>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: 24, alignItems: 'start' }}>
+      <div className="guides-grid">
         {/* Sidebar */}
         <aside style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <input
@@ -70,7 +70,7 @@ export default function GuidesPage() {
         {/* Reader */}
         {selectedGuide && (
           <article style={{
-            padding: '28px 32px', borderRadius: 8,
+            padding: '28px 32px', borderRadius: 8, minWidth: 0,
             border: '1px solid var(--color-border, #e2e8f0)', background: 'var(--color-card, #ffffff)'
           }}>
             <div style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 12, color: '#64748b', marginBottom: 12 }}>

@@ -50,6 +50,17 @@ export default function AboutPage() {
           </p>
         </section>
 
+        {Array.isArray(project.notProvided) && project.notProvided.length > 0 ? (
+          <section>
+            <h2>What it does not cover</h2>
+            <ul className="about-list">
+              {project.notProvided.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         <section>
           <h2>Creator &amp; source code</h2>
           <dl className="about-dl">
