@@ -7,3 +7,5 @@ build/
 *.log
 install-done.txt
 seo/
+
+.vercel
