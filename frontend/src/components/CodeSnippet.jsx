@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { API_BASE_URL } from '../config';
+import identity from '../content/identity.json';
 
 export default function CodeSnippet({ path, url }) {
   const [lang, setLang] = useState('curl');
   const [copied, setCopied] = useState(false);
 
   const target = path || url || '';
-  const origin = API_BASE_URL || (typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://india-lgd-index-api.vercel.app');
+  const origin = API_BASE_URL || identity.project.portal;
   const fullUrl = target.startsWith('http') ? target : `${origin}${target.startsWith('/') ? '' : '/'}${target}`;
 
   const getCode = () => {

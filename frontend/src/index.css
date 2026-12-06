@@ -384,7 +384,7 @@ p { margin: 0 0 12px; }
 .footer {
   border-top: 1px solid var(--rule);
   background: var(--paper-raised);
-  padding: 24px;
+  padding: 12px 24px;
   font-size: 0.9rem;
   color: var(--ink-soft);
 }
@@ -396,7 +396,7 @@ p { margin: 0 0 12px; }
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px 24px;
+  gap: 4px 32px;
 }
 
 .footer-byline { font-weight: 600; color: var(--ink-strong); margin-bottom: 6px; }

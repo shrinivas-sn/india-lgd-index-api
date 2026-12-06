@@ -1,7 +1,6 @@
 import React from 'react';
 import JsonViewer from '../components/JsonViewer';
 import CodeSnippet from '../components/CodeSnippet';
-import { API_BASE_URL } from '../config';
 
 const ERROR_CODES = [
   { code: 'MISSING_PARAM', http: 400, when: 'A required query parameter is absent or empty.' },
@@ -25,15 +24,6 @@ export default function DocsPage() {
       <p className="lede">
         Five GET endpoints, one JSON envelope shape, no authentication. No API key, CORS open, rate
         limit 100 requests per 15 minutes per IP.
-      </p>
-      <p>
-        <a href={`${API_BASE_URL}/openapi.json`} target="_blank" rel="noreferrer">
-          OpenAPI 3.1 JSON contract
-        </a>
-        {' · '}
-        <a href="/llms.txt">llms.txt</a>
-        {' · '}
-        <a href="/llms-full.txt">llms-full.txt</a>
       </p>
 
       <h2>Endpoints</h2>
