@@ -20,6 +20,7 @@
     { "source": "/guides", "destination": "/guides/index.html" },
     { "source": "/guides/:id", "destination": "/guides/:id/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/lgd-code-list", "destination": "/lgd-code-list/index.html" },
     { "source": "/playground", "destination": "/spa.html" },
     { "source": "/status", "destination": "/spa.html" }
   ]

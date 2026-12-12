@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import DocsPage from './pages/DocsPage';
+import LgdCodeListPage from './pages/LgdCodeListPage';
 import GuidesPage from './pages/GuidesPage';
 import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -21,6 +22,7 @@ export function AppContent() {
           <Route path="/" element={<HomePage />} />
           <Route path="/playground" element={<PlaygroundPage />} />
           <Route path="/docs" element={<DocsPage />} />
+          <Route path="/lgd-code-list" element={<LgdCodeListPage />} />
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/guides/:id" element={<GuidesPage />} />
           <Route path="/status" element={<StatusPage />} />

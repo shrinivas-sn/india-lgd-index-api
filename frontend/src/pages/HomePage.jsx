@@ -14,6 +14,9 @@ export default function HomePage() {
           Local Government Directory codes — served keyless, with CORS enabled, straight from the
           LGD data through an independent community mirror. No signup, no API key, no charge.
         </p>
+        <p>
+          <Link to="/lgd-code-list">LGD code list, district wise</Link>
+        </p>
         <div className="btn-row">
           <Link to="/playground" className="btn btn-primary">
             Try it now

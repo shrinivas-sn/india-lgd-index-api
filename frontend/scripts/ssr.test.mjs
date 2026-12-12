@@ -34,3 +34,16 @@ test('renders /about page with creator identity, contact selector and footer nav
     await vite.close();
   }
 });
+
+test('renders /lgd-code-list page with H1', async () => {
+  const vite = await createServer({ root: projectDir, server: { middlewareMode: true }, appType: 'custom' });
+  try {
+    const { AppContent } = await vite.ssrLoadModule('/src/App.jsx');
+    const html = renderToString(
+      React.createElement(MemoryRouter, { initialEntries: ['/lgd-code-list'] }, React.createElement(AppContent))
+    );
+    assert.ok(html.includes('LGD code list, district wise'));
+  } finally {
+    await vite.close();
+  }
+});

@@ -46,6 +46,7 @@ try {
   const mainPages = [
     { route: '/', file: path.join(distDir, 'index.html'), title: 'LGD Code API — Free India State, District, Block Codes', description: 'Free, keyless LGD code API: look up official Local Government Directory codes for Indian states, districts, sub-districts and blocks as JSON.' },
     { route: '/docs', file: path.join(distDir, 'docs', 'index.html'), title: 'API documentation — India LGD Index', description: 'Developer reference for five keyless India LGD endpoints, filters, errors, rate limits and data attribution.' },
+    { route: '/lgd-code-list', file: path.join(distDir, 'lgd-code-list', 'index.html'), title: 'LGD Code List — District Wise, All Indian States (Free)', description: 'District-wise LGD code list for every Indian state from the Local Government Directory, with sub-district and block codes. Free JSON API too.' },
     { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), title: 'Technical Guides & SEO Reference — India LGD Index', description: 'Authoritative developer guides for India Local Government Directory, Census mappings, and KYC address verification.' },
     { route: '/about', file: path.join(distDir, 'about', 'index.html'), title: `About — ${manifest.name}`, description: about.summary },
   ];
@@ -78,6 +79,7 @@ try {
   }));
   const breadcrumbLabels = {
     '/docs': 'API Documentation',
+    '/lgd-code-list': 'LGD Code List',
     '/guides': 'Guides',
     '/about': 'About',
   };
