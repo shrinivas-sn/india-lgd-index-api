@@ -137,4 +137,5 @@ The public Vercel deployment serves the `23Sep2026` snapshot as checked on 28 Se
 ## Built by
 
 Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://india-lgd-index-api.vercel.app/about).
+More free India data APIs by Shrinivas Nemagoudar: [23 more on the About page](https://india-lgd-index-api.vercel.app/about#more-apis).
 <!-- identity:end -->
