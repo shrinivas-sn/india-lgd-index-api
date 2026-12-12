@@ -44,7 +44,7 @@ try {
   const { AppContent } = await vite.ssrLoadModule('/src/App.jsx');
   const { LGD_GUIDES } = await vite.ssrLoadModule('/src/content/guidesData.js');
   const mainPages = [
-    { route: '/', file: path.join(distDir, 'index.html'), title: 'India LGD Index — free keyless administrative API', description: 'Look up Indian states, districts, sub-districts and development blocks by LGD code through a free, keyless JSON API.' },
+    { route: '/', file: path.join(distDir, 'index.html'), title: 'LGD Code API — Free India State, District, Block Codes', description: 'Free, keyless LGD code API: look up official Local Government Directory codes for Indian states, districts, sub-districts and blocks as JSON.' },
     { route: '/docs', file: path.join(distDir, 'docs', 'index.html'), title: 'API documentation — India LGD Index', description: 'Developer reference for five keyless India LGD endpoints, filters, errors, rate limits and data attribution.' },
     { route: '/guides', file: path.join(distDir, 'guides', 'index.html'), title: 'Technical Guides & SEO Reference — India LGD Index', description: 'Authoritative developer guides for India Local Government Directory, Census mappings, and KYC address verification.' },
     { route: '/about', file: path.join(distDir, 'about', 'index.html'), title: `About — ${manifest.name}`, description: about.summary },

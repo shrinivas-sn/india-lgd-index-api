@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <div className="page">
       <section className="hero">
-        <h1>The government&rsquo;s own hierarchy, as one clean JSON API.</h1>
+        <h1>LGD Code API for India</h1>
         <p className="lede">
           Every state, district, sub-district and development block in India — with the official
           Local Government Directory codes — served keyless, with CORS enabled, straight from the
