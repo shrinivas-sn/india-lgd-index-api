@@ -1,11 +1,11 @@
 {
-  "source_date": "07Dec2026",
-  "ingested_at": "2026-12-07T12:34:37.592Z",
+  "source_date": "08Dec2026",
+  "ingested_at": "2026-12-14T18:24:24.110Z",
   "row_counts": {
     "states": 36,
     "districts": 790,
     "subdistricts": 7112,
-    "blocks": 7382
+    "blocks": 7407
   },
   "source": "Ministry of Panchayati Raj — Local Government Directory (LGD)",
   "lgd_url": "https://lgdirectory.gov.in/",
@@ -13,24 +13,24 @@
   "license": "GODL-India",
   "source_assets": {
     "states": {
-      "name": "states.2026-12-07.7f0b2a92c8ec7d81.parquet",
-      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/states.2026-12-07.7f0b2a92c8ec7d81.parquet",
+      "name": "states.2026-12-08.437c89700c572f50.parquet",
+      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/states.2026-12-08.437c89700c572f50.parquet",
       "sha256": "3a760944dab3b3ff8f22daf8c2e0ee40812bb75e3120daa12d00b9935d3567fa"
     },
     "districts": {
-      "name": "districts.2026-12-07.eebf8824193f12e4.parquet",
-      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/districts.2026-12-07.eebf8824193f12e4.parquet",
+      "name": "districts.2026-12-08.1af15ee053a35951.parquet",
+      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/districts.2026-12-08.1af15ee053a35951.parquet",
       "sha256": "8edd1bf95e5bfeec468c23075cc60360cab2b55d955a60e2e330462cfe84b97f"
     },
     "subdistricts": {
-      "name": "subdistricts.2026-12-07.21ca6fbae3b85be9.parquet",
-      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/subdistricts.2026-12-07.21ca6fbae3b85be9.parquet",
+      "name": "subdistricts.2026-12-08.d13a239d6317d963.parquet",
+      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/subdistricts.2026-12-08.d13a239d6317d963.parquet",
       "sha256": "a88e85776929b50307f1276c8f671ad634526b6c6803c24da786c0ba4fe28d07"
     },
     "blocks": {
-      "name": "blocks.2026-12-07.d7f5fe1d17c0ed1f.parquet",
-      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/blocks.2026-12-07.d7f5fe1d17c0ed1f.parquet",
-      "sha256": "f115f296546c6d28cc3cc3a2c6473c4b7b2705f878c86aa657b6deebb3c510a1"
+      "name": "blocks.2026-12-08.accebba3602e1ebe.parquet",
+      "url": "https://github.com/ramSeraph/opendata/releases/download/lgd-parquet-latest/blocks.2026-12-08.accebba3602e1ebe.parquet",
+      "sha256": "92b0af2b1dae262ec4bf50bb653a3304d82c9e73f0dc34ea33622457cf38ced8"
     }
   }
 }
