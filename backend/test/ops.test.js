@@ -53,7 +53,7 @@ test('API bounds URLs and bodies, responds to CORS preflight, and sets cache rul
     assert.equal(body.status, 413);
     const okay = await fetch(`${base}/v1/states`);
     assert.equal(okay.status, 200);
-    assert.match(okay.headers.get('cache-control'), /private.*max-age/);
+    assert.match(okay.headers.get('cache-control'), /public.*s-maxage=86400/);
     assert.ok(okay.headers.get('x-request-id'));
   } finally {
     await new Promise((resolve) => server.close(resolve));
