@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "size": null,
+  "size_reason": null,
+  "profiles": [
+    "base"
+  ],
+  "skips": {},
+  "na": {},
+  "locks": {},
+  "approvals": {
+    "plan": null,
+    "design": null,
+    "result": null
+  },
+  "job": {
+    "kind": "change",
+    "reason": "go ahead with the caching fix and slow API fix",
+    "start": "2a20a8d43d801ba2f6a6f0d80745c8df824e25d8",
+    "at": "2026-12-25T18:24:40.219Z",
+    "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+  },
+  "tiny": {
+    "at": "2026-12-25T18:24:36.332Z",
+    "start": "2a20a8d43d801ba2f6a6f0d80745c8df824e25d8",
+    "kind": "change",
+    "commands": {
+      "test": "npm test",
+      "build": null
+    },
+    "baseline": {
+      "test": {
+        "exit": 0,
+        "fail": []
+      },
+      "build": null
+    },
+    "done": {
+      "at": "2026-12-25T18:26:47.529Z",
+      "files": 1,
+      "test_files": 1,
+      "lines": 5,
+      "test_lines": 2,
+      "minutes": 2.2,
+      "first_commit_minutes": 1.5,
+      "questions": 0,
+      "tests": "pass",
+      "input": "kept",
+      "slop": "clean"
+    },
+    "escalated": null
+  },
+  "tiny_commands": {
+    "test": "npm test",
+    "build": null
+  }
+}
