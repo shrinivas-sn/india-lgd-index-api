@@ -5,7 +5,7 @@
 function sendSuccess(res, data, meta = {}, statusCode = 200) {
   // Vercel's CDN keeps successful answers for a day; a deploy starts a fresh cache.
   res.set('Cache-Control', statusCode === 200
-    ? 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800'
+    ? 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800'
     : 'no-store');
   return res.status(statusCode).json({
     success: true,
