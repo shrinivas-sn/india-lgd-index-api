@@ -11,12 +11,12 @@
     }
   },
   "rewrites": [
-    { "source": "/v1/(.*)", "destination": "/api/index.js" },
-    { "source": "/healthz", "destination": "/api/index.js" },
-    { "source": "/health", "destination": "/api/index.js" },
-    { "source": "/freshness", "destination": "/api/index.js" },
-    { "source": "/openapi.json", "destination": "/api/index.js" },
-    { "source": "/openapi.v1.json", "destination": "/api/index.js" },
+    { "source": "/v1/(.*)", "destination": "https://india-lgd-index-api.shrinu.workers.dev/v1/$1" },
+    { "source": "/healthz", "destination": "https://india-lgd-index-api.shrinu.workers.dev/healthz" },
+    { "source": "/health", "destination": "https://india-lgd-index-api.shrinu.workers.dev/health" },
+    { "source": "/freshness", "destination": "https://india-lgd-index-api.shrinu.workers.dev/freshness" },
+    { "source": "/openapi.json", "destination": "https://india-lgd-index-api.shrinu.workers.dev/openapi.json" },
+    { "source": "/openapi.v1.json", "destination": "https://india-lgd-index-api.shrinu.workers.dev/openapi.v1.json" },
     { "source": "/docs", "destination": "/docs/index.html" },
     { "source": "/guides", "destination": "/guides/index.html" },
     { "source": "/guides/:id", "destination": "/guides/:id/index.html" },
