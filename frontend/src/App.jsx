@@ -1,3 +1,4 @@
+import Credit from './components/Credit';
 import RelatedApis from './components/RelatedApis';
 import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
@@ -32,6 +33,7 @@ export function AppContent() {
         </Routes>
         </Suspense>
       </main>
+      <Credit />
       <RelatedApis />
       <Footer />
     </>
