@@ -1,3 +1,5 @@
+import { withMoreApis } from './more-apis.mjs';
+
 const MONTHS = {
   jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
   jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12',
@@ -99,7 +101,11 @@ export function buildAboutPageGraph({ identity, about, title }) {
   };
 }
 
-export function buildLlmsTxt({ manifest, guides = [], portalUrl, identity }) {
+export function buildLlmsTxt(...args) {
+  return withMoreApis(baseLlmsTxt(...args));
+}
+
+function baseLlmsTxt({ manifest, guides = [], portalUrl, identity }) {
   const portal = (portalUrl || identity?.project?.portal || manifest?.deploy?.portal_url || '').replace(/\/+$/, '');
   const apiBase = (manifest?.deploy?.api_base_url || portal).replace(/\/+$/, '');
   const apiRoutes = (manifest?.routes || []).filter((r) => r.kind === 'api');

@@ -1,3 +1,4 @@
+import RelatedApis from './components/RelatedApis';
 import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -31,6 +32,7 @@ export function AppContent() {
         </Routes>
         </Suspense>
       </main>
+      <RelatedApis />
       <Footer />
     </>
   );
