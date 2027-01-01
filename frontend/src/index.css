@@ -408,3 +408,4 @@ p { margin: 0 0 12px; }
 label:has(> select) { max-width: 100%; }
 label > select { max-width: 100%; min-width: 0; }
 .copy-btn { min-height: 28px; }
+label > select { min-height: 32px; }
