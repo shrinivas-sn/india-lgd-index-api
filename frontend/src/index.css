@@ -403,3 +403,8 @@ p { margin: 0 0 12px; }
 .footer-source { margin-bottom: 0; max-width: 60ch; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .footer-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* A long state name must not push the page wider than a phone. */
+label:has(> select) { max-width: 100%; }
+label > select { max-width: 100%; min-width: 0; }
+.copy-btn { min-height: 28px; }
