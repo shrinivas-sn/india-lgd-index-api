@@ -4,7 +4,8 @@ const config = require('../../vercel.json');
 
 test('Vercel sends every public backend route to the API function', () => {
   const sources = config.rewrites
-    .filter((rewrite) => rewrite.destination === '/api/index.js')
+    // The function, or its Cloudflare copy while the API is switched to it.
+    .filter((rewrite) => rewrite.destination === '/api/index.js' || /^https:\/\/[a-z0-9-]+\.shrinu\.workers\.dev\//.test(rewrite.destination))
     .map((rewrite) => rewrite.source);
 
   for (const source of ['/v1/(.*)', '/healthz', '/freshness', '/openapi.json']) {
