@@ -409,3 +409,5 @@ label:has(> select) { max-width: 100%; }
 label > select { max-width: 100%; min-width: 0; }
 .copy-btn { min-height: 28px; }
 label > select { min-height: 32px; }
+
+.related-apis { box-sizing: border-box; width: 100%; max-width: 1072px; margin-inline: auto; padding: 1rem 1rem 1.5rem; }
